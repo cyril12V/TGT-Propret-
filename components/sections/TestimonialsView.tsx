@@ -40,21 +40,20 @@ const CLIENTS = [
     src: "/images/sunny-smoker_logo.jpg",
     fallbackInitials: "SS",
   },
-<<<<<<< HEAD
-   {
+  {
     id: 4,
     name: "Chicken Spot",
     src: "/images/logo_chicken_spot.png",
     fallbackInitials: "CS",
   },
-   {
+  {
+    // Le libellé disait « Chicken Spot » alors que le fichier est celui du
+    // ministère : c'est le nom qui sert d'`alt` et de repli en initiales.
     id: 5,
-    name: "Chicken Spot",
+    name: "Ministère de la Justice",
     src: "/images/minister_de_la_just_logo.png",
-    fallbackInitials: "CS",
+    fallbackInitials: "MJ",
   },
-=======
->>>>>>> origin/main
 ] as const;
 
 // ─── Pas d'avis de secours ────────────────────────────────────────────────────

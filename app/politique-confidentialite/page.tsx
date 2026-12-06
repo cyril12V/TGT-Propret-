@@ -111,9 +111,30 @@ export default function ConfidentialitePage() {
                 Cookies
               </h2>
               <p className="mt-3">
-                Ce site n&apos;utilise aucun cookie de tracking publicitaire.
-                Seuls des cookies techniques strictement nécessaires au bon
-                fonctionnement du site peuvent être déposés.
+                Ce site dépose deux catégories de cookies. D&apos;une part, des
+                cookies techniques strictement nécessaires à son
+                fonctionnement. D&apos;autre part, des cookies publicitaires
+                déposés par <strong>Google Ads</strong> (domaines{" "}
+                <span className="whitespace-nowrap">googletagmanager.com</span>{" "}
+                et <span className="whitespace-nowrap">google.com</span>), qui
+                permettent de mesurer l&apos;efficacité de nos campagnes
+                publicitaires — c&apos;est-à-dire de savoir quelles annonces
+                aboutissent à une demande de devis.
+              </p>
+              <p className="mt-3">
+                Vous pouvez refuser ces cookies publicitaires à tout moment
+                depuis les{" "}
+                <a
+                  href="https://adssettings.google.com/"
+                  className="text-[var(--color-gold-text)] underline"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  paramètres des annonces Google
+                </a>{" "}
+                ou via les réglages de votre navigateur. Leur refus
+                n&apos;affecte en rien votre utilisation du site ni le
+                traitement de votre demande de devis.
               </p>
             </section>
           </div>

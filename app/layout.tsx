@@ -88,6 +88,20 @@ export default function RootLayout({
         </a>
         {children}
         <StickyCTA />
+        {/* ── Google Ads (gtag.js) ──────────────────────────────────────────
+            `afterInteractive` est le bon choix : le script part après
+            l'hydratation, il ne retarde donc ni le premier affichage ni le
+            LCP. C'est le seul script tiers du site.
+
+            Les cookies publicitaires qu'il dépose sont décrits dans la
+            section « Cookies » de /politique-confidentialite — les deux
+            doivent rester en accord.
+
+            ⚠ La balise seule ne mesure aucune conversion. Il faut créer les
+              actions de conversion dans Google Ads (« Demande de devis »,
+              « Appel téléphonique ») et câbler leur libellé sur l'envoi du
+              formulaire et le clic téléphone, sinon on paie des clics sans
+              savoir lesquels rapportent. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18577521755"
           strategy="afterInteractive"
