@@ -40,6 +40,7 @@ const CLIENTS = [
     src: "/images/sunny-smoker_logo.jpg",
     fallbackInitials: "SS",
   },
+<<<<<<< HEAD
    {
     id: 4,
     name: "Chicken Spot",
@@ -52,6 +53,8 @@ const CLIENTS = [
     src: "/images/minister_de_la_just_logo.png",
     fallbackInitials: "CS",
   },
+=======
+>>>>>>> origin/main
 ] as const;
 
 // ─── Pas d'avis de secours ────────────────────────────────────────────────────

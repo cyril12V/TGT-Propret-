@@ -82,6 +82,7 @@ export const REALISATIONS: readonly Realisation[] = [
     ratio: "4 / 3",
   },
   {
+<<<<<<< HEAD
     id: "plaque-cuisson-inox",
     title: "Plaque de cuisson inox dégraissée",
     category: "Restaurants & Cuisines",
@@ -92,6 +93,8 @@ export const REALISATIONS: readonly Realisation[] = [
     ratio: "3 / 4",
   },
   {
+=======
+>>>>>>> origin/main
     id: "canape-fauteuil",
     title: "Fauteuil en velours ravivé",
     category: "Canapés & Fauteuils",
@@ -101,6 +104,7 @@ export const REALISATIONS: readonly Realisation[] = [
     afterImage: "/images/realisations/canape-fauteuil-apres.jpg",
     ratio: "3 / 4",
   },
+<<<<<<< HEAD
   {
     id: "facade-boutique",
     title: "Façade et vitrine de boutique nettoyées",
@@ -121,6 +125,8 @@ export const REALISATIONS: readonly Realisation[] = [
     afterImage: "/images/realisations/renovation_des_sols-apres.JPG",
     ratio: "3 / 4",
   },
+=======
+>>>>>>> origin/main
 ];
 
 export function getRealisationsByService(slug: string): Realisation[] {

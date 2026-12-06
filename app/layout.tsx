@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { SITE } from "@/lib/constants";
 import { buildMetadata, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
@@ -87,6 +88,18 @@ export default function RootLayout({
         </a>
         {children}
         <StickyCTA />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18577521755"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18577521755');
+          `}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
