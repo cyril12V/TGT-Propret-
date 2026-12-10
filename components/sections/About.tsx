@@ -168,13 +168,13 @@ export function About() {
         <div className="flex items-center border border-[#c9a84c]/70 bg-white/[0.04] px-8 py-4 rounded-sm shadow-xl backdrop-blur-md transform transition-transform duration-500 hover:scale-105">
           <div className="flex items-center">
             <span className="font-serif text-[#c9a84c] text-3xl tracking-widest font-light">
-              1h
+              24h
             </span>
           </div>
           <div className="h-10 w-[2px] bg-gradient-to-b from-transparent via-[#c9a84c] to-transparent mx-6"></div>
           <div className="flex items-center">
             <span className="text-[10px] uppercase tracking-[0.3em] text-white/85 font-medium">
-              Réponse en moins de 1h
+              Devis sous 24h
             </span>
           </div>
         </div>

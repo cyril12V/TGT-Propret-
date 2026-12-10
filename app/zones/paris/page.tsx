@@ -199,8 +199,12 @@ export default async function ParisHubPage() {
               },
               { number: "24h", label: "Délai devis garanti" },
               {
-                number: rating ? `${rating.value}★` : "24h/24",
-                label: rating ? "Note moyenne Google" : "Demande en ligne",
+                // Le repli annonçait « 24h/24 », que les horaires de la fiche
+                // Google ne soutiennent pas (7h-minuit, dimanche 10h-18h).
+                number: rating ? `${rating.value}★` : "20",
+                label: rating
+                  ? "Note moyenne Google"
+                  : "Arrondissements couverts",
               },
             ].map((s) => (
               <div key={s.label} className="flex flex-col gap-1 px-6 py-6 md:px-8">

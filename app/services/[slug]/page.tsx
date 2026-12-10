@@ -39,7 +39,7 @@ const DEFAULT_PROCESS: ServiceStep[] = [
     step: "Intervention",
     text: "Intervention par notre équipe expérimentée à Paris ou en Île-de-France",
   },
-  { step: "Contrôle", text: "Contrôle qualité et satisfaction garantie" },
+  { step: "Contrôle", text: "Contrôle qualité avant de quitter les lieux" },
 ];
 
 export async function generateStaticParams(): Promise<Params[]> {

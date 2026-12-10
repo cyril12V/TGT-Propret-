@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { getClickIds, trackLead } from "@/lib/ads";
 import { AlertCircle, ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
 import { SERVICES } from "@/lib/services";
@@ -26,6 +28,8 @@ const FREQUENCES = [
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function DevisForm() {
+  const router = useRouter();
+
   // `useSearchParams()` faisait basculer tout l'arbre en rendu client
   // (BAILOUT_TO_CLIENT_SIDE_RENDERING) : le HTML servi ne contenait aucun
   // champ, et la page de conversion dépendait entièrement du JavaScript.
@@ -53,6 +57,10 @@ export function DevisForm() {
     e.preventDefault();
     const form = e.currentTarget; // capturé AVANT l'await (sinon null après)
     const formData = new FormData(form);
+    const leadId =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : String(Date.now());
     const payload = {
       firstName: String(formData.get("firstName") ?? ""),
       lastName: String(formData.get("lastName") ?? ""),
@@ -66,6 +74,12 @@ export function DevisForm() {
       message: String(formData.get("message") ?? ""),
       rgpd: formData.get("rgpd") === "on",
       website: String(formData.get("website") ?? ""), // honeypot anti-bot
+      // Identifiants du clic Google (gclid/gbraid/wbraid) : ils font le lien
+      // entre l'annonce payée et la demande reçue par mail.
+      ...getClickIds(),
+      // Référence unique : elle sert de `transaction_id` côté Google, ce qui
+      // empêche de compter deux fois la même demande, et figure dans le mail.
+      leadId,
     };
 
     setStatus("submitting");
@@ -85,8 +99,14 @@ export function DevisForm() {
         throw new Error(data.error ?? "Erreur lors de l'envoi");
       }
 
-      setStatus("success");
-      form.reset();
+      // Conversion Google Ads, puis page de remerciement. La redirection
+      // attend que l'appel soit parti (ou 800 ms au plus tard) : partir tout
+      // de suite couperait la requête avant son envoi.
+      trackLead(
+        { email: payload.email, phone: payload.phone, id: leadId },
+        () => router.push("/merci"),
+      );
+      return;
     } catch (err) {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Erreur inconnue");
@@ -120,11 +140,13 @@ export function DevisForm() {
           required
           autoComplete="given-name"
         />
+        {/* Nom facultatif : chaque champ obligatoire en moins fait remonter le
+            taux de remplissage, et le prénom plus le téléphone suffisent à
+            rappeler quelqu'un. */}
         <Field
           name="lastName"
           label="Nom"
           placeholder="Votre nom"
-          required
           autoComplete="family-name"
         />
       </div>
@@ -149,10 +171,10 @@ export function DevisForm() {
       </div>
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
+        {/* Facultatif aussi : le service demandé dit déjà l'essentiel. */}
         <SelectField
           name="typeClient"
           label="Vous êtes"
-          required
           options={[
             { value: "", label: "Sélectionner" },
             ...TYPE_CLIENT,

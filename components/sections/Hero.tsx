@@ -2,10 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { STATS } from "@/lib/constants";
+import type { Stat } from "@/lib/constants";
 import CountUp from 'react-countup';
 
-export function Hero() {
+// Les chiffres arrivent en props : la note Google qu'ils contiennent est lue
+// sur la fiche au rendu, côté serveur, et ne peut donc pas être figée ici.
+export function Hero({ stats }: { stats: Stat[] }) {
   return (
     <section
       id="home"
@@ -76,11 +78,11 @@ export function Hero() {
         className="relative z-10 mt-14 grid w-full max-w-[820px] grid-cols-2 gap-y-7 sm:grid-cols-4 sm:gap-x-4 md:mt-16"
         aria-label="Chiffres clés"
       >
-        {STATS.map((s, index) => {
-          // On vérifie si c'est le 3ème élément (index 2)
-          const isThirdElement = index === 2;
+        {stats.map((s) => {
+          // Seuls les chiffres entiers simples s'animent : faire défiler
+          // « 4,8/5 » ou « 24h » n'a aucun sens.
+          const anime = s.animate === true;
 
-          // On prépare les données du compteur au cas où
           const numericValue = parseInt(s.num.replace(/\D/g, ''), 10) || 0;
           const suffix = s.num.replace(/[0-9]/g, '');
 
@@ -90,7 +92,7 @@ export function Hero() {
               className="relative text-center sm:after:absolute sm:after:right-0 sm:after:top-1/4 sm:after:h-1/2 sm:after:w-[1px] sm:after:bg-gradient-to-b sm:after:from-transparent sm:after:via-[#c9a84c] sm:after:to-transparent sm:last:after:hidden"
             >
               <div className="font-serif text-3xl font-semibold leading-none text-[var(--color-gold)] md:text-4xl">
-                {isThirdElement ? (
+                {anime ? (
                   // S'il s'agit du 3ème élément, on active l'animation de montée fluide
                   <CountUp
                     start={0}

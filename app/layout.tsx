@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import AdsTracking from "@/components/AdsTracking";
+import CookieBanner from "@/components/CookieBanner";
 import { SITE } from "@/lib/constants";
 import { buildMetadata, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { StickyCTA } from "@/components/layout/StickyCTA";
@@ -65,6 +67,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** Balise Google Ads. Identifiant public, pas un secret. */
+const AW_ID = "AW-18577521755";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -86,34 +91,52 @@ export default function RootLayout({
         >
           Aller au contenu principal
         </a>
-        {children}
-        <StickyCTA />
-        {/* ── Google Ads (gtag.js) ──────────────────────────────────────────
-            `afterInteractive` est le bon choix : le script part après
-            l'hydratation, il ne retarde donc ni le premier affichage ni le
-            LCP. C'est le seul script tiers du site.
 
-            Les cookies publicitaires qu'il dépose sont décrits dans la
-            section « Cookies » de /politique-confidentialite — les deux
-            doivent rester en accord.
+        {/* ── Google Ads : consentement refusé par défaut ───────────────────
+            Ce script doit rester AVANT celui de googletagmanager.com : le
+            mode consentement v2 ne vaut que si l'état « denied » est posé
+            avant que la balise ne se charge. Dans l'autre ordre, un cookie
+            publicitaire part avant tout accord.
 
-            ⚠ La balise seule ne mesure aucune conversion. Il faut créer les
-              actions de conversion dans Google Ads (« Demande de devis »,
-              « Appel téléphonique ») et câbler leur libellé sur l'envoi du
-              formulaire et le clic téléphone, sinon on paie des clics sans
-              savoir lesquels rapportent. */}
+            `wait_for_update: 500` laisse une demi-seconde au bandeau pour
+            remonter un accord déjà donné lors d'une visite précédente, sinon
+            la première page vue d'un visiteur consentant ne serait pas
+            attribuée.
+
+            `ads_data_redaction` masque les identifiants tant que le refus
+            tient ; `url_passthrough` fait suivre le gclid dans l'URL quand
+            les cookies sont refusés, pour ne pas perdre toute attribution. */}
+        <Script id="google-consent-config" strategy="afterInteractive">{`
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied',
+    ad_personalization: 'denied', analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+  try {
+    var c = JSON.parse(localStorage.getItem('tgt-consent') || 'null');
+    if (c && c.ads && Date.now() - c.ts < 182 * 864e5) {
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted',
+        ad_personalization: 'granted', analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', '${AW_ID}', { allow_enhanced_conversions: true });
+`}</Script>
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18577521755"
+          src={`https://www.googletagmanager.com/gtag/js?id=${AW_ID}`}
           strategy="afterInteractive"
         />
-        <Script id="google-ads-gtag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-18577521755');
-          `}
-        </Script>
+
+        {children}
+        <StickyCTA />
+        {/* Clics sur les liens tel: du site entier, et mémorisation du gclid. */}
+        <AdsTracking />
+        <CookieBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

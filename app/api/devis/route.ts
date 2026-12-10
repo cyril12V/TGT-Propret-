@@ -8,7 +8,9 @@ const DevisSchema = z.object({
   // Honeypot anti-bot : champ invisible qui doit rester vide (rempli = bot)
   website: z.string().max(200).optional().default(""),
   firstName: z.string().trim().min(2, "Prénom trop court").max(60),
-  lastName: z.string().trim().min(2, "Nom trop court").max(60),
+  // Nom facultatif : il l'est aussi côté formulaire. Un `required` serveur
+  // sans `required` client produirait un 422 que le visiteur ne comprend pas.
+  lastName: z.string().trim().max(60).optional().default(""),
   phone: z
     .string()
     .trim()
@@ -16,13 +18,12 @@ const DevisSchema = z.object({
     .max(25)
     .regex(/^[+0-9 .()-]+$/, "Caractères invalides"),
   email: z.string().trim().email("Email invalide").max(120),
-  typeClient: z.enum([
-    "particulier",
-    "entreprise",
-    "syndic",
-    "artisan",
-    "autre",
-  ]),
+  // Facultatif : la chaîne vide est acceptée, puisque le champ peut rester
+  // sur « Sélectionner ».
+  typeClient: z
+    .enum(["particulier", "entreprise", "syndic", "artisan", "autre", ""])
+    .optional()
+    .default(""),
   typeService: z.string().trim().min(1, "Service requis").max(80),
   zone: z.string().trim().min(1, "Zone requise").max(80),
   surface: z.string().trim().max(20).optional().default(""),
@@ -31,6 +32,13 @@ const DevisSchema = z.object({
   rgpd: z.literal(true, {
     errorMap: () => ({ message: "Consentement RGPD requis" }),
   }),
+  // Identifiants du clic Google Ads, transmis par le formulaire quand le
+  // visiteur vient d'une annonce. Déclarés dans le schéma plutôt que lus sur
+  // le corps brut : ainsi ils sont validés et bornés comme le reste.
+  gclid: z.string().trim().max(200).optional(),
+  gbraid: z.string().trim().max(200).optional(),
+  wbraid: z.string().trim().max(200).optional(),
+  leadId: z.string().trim().max(64).optional(),
 });
 
 const ipHits = new Map<string, { count: number; resetAt: number }>();
@@ -94,7 +102,13 @@ export async function POST(req: Request) {
     );
   }
 
-  const fullName = `${payload.firstName} ${payload.lastName}`;
+  const fullName = `${payload.firstName} ${payload.lastName}`.trim();
+
+  // Origine de la demande : c'est cette ligne qui permet de savoir, à la
+  // lecture du mail, si le prospect vient d'une annonce payée ou non.
+  const clickId = payload.gclid ?? payload.gbraid ?? payload.wbraid;
+  const source = clickId ? `Google Ads (gclid : ${clickId})` : "Autre";
+
   const rows: [string, string][] = [
     ["Nom", fullName],
     ["Téléphone", payload.phone],
@@ -105,6 +119,8 @@ export async function POST(req: Request) {
     ["Surface", payload.surface],
     ["Fréquence", payload.frequence],
     ["Message", payload.message],
+    ["Source", source],
+    ["Référence", payload.leadId ?? ""],
   ];
 
   try {

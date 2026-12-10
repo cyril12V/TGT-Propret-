@@ -11,16 +11,21 @@ import { ZonesBand } from "@/components/sections/ZonesBand";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { BlogPreview } from "@/components/sections/BlogPreview";
 import { ContactBand } from "@/components/sections/ContactBand";
-import { CandidatureForm } from "@/components/sections/CandidatureForm";
-import { SITE } from "@/lib/constants";
+import { SITE, buildStats } from "@/lib/constants";
+import { getGooglePlaceData } from "@/lib/google-reviews";
 import { webPageJsonLd } from "@/lib/seo";
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Même appel que la section avis : Next le met en cache et le dédoublonne,
+  // il n'y a donc qu'une requête vers Google pour toute la page.
+  const { rating, reviewCount } = await getGooglePlaceData();
+  const stats = buildStats({ rating, reviewCount });
+
   return (
     <>
       <Nav />
       <main id="main">
-        <Hero />
+        <Hero stats={stats} />
         <EngagementsBand />
         <About />
         <Services />
@@ -29,8 +34,10 @@ export default function HomePage() {
         <ZonesBand />
         <Testimonials />
         <BlogPreview />
+        {/* La section de candidature a été déplacée sur /recrutement : les
+            annonces Google arrivent ici, et un prospect ne doit pas finir sa
+            lecture sur « postuler ». Le bloc devis ci-dessus clôt la page. */}
         <ContactBand />
-        <CandidatureForm />
       </main>
       <Footer />
       <FloatingPhone />

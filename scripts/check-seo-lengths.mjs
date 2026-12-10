@@ -29,7 +29,7 @@ const MAX_DESCRIPTION = 155;
  *
  * -> A ajuster quand on ajoute ou retire une page, dans le meme commit.
  */
-const PAGES_ATTENDUES = 79;
+const PAGES_ATTENDUES = 81;   // +/merci +/recrutement (10/12/2026)
 
 /** Mots-clés métier : chaque page de service doit en porter un dans son title. */
 const MOTS_METIER = [

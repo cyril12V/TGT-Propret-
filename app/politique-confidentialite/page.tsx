@@ -122,19 +122,16 @@ export default function ConfidentialitePage() {
                 aboutissent à une demande de devis.
               </p>
               <p className="mt-3">
-                Vous pouvez refuser ces cookies publicitaires à tout moment
-                depuis les{" "}
-                <a
-                  href="https://adssettings.google.com/"
-                  className="text-[var(--color-gold-text)] underline"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  paramètres des annonces Google
-                </a>{" "}
-                ou via les réglages de votre navigateur. Leur refus
-                n&apos;affecte en rien votre utilisation du site ni le
-                traitement de votre demande de devis.
+                Ces cookies publicitaires ne sont déposés qu&apos;avec votre
+                accord, donné dans le bandeau affiché lors de votre première
+                visite. Votre choix est conservé 6 mois et vous pouvez le
+                modifier à tout moment avec le lien «&nbsp;Gérer les
+                cookies&nbsp;» en bas de chaque page. Si vous les acceptez et
+                envoyez une demande de devis, votre adresse e-mail et votre
+                numéro de téléphone sont transmis à Google sous forme chiffrée
+                (hachée), uniquement pour mesurer l&apos;efficacité de nos
+                annonces. Les refuser n&apos;affecte en rien votre utilisation
+                du site ni le traitement de votre demande de devis.
               </p>
             </section>
           </div>

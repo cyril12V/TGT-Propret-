@@ -13,6 +13,7 @@ import { SERVICES } from "@/lib/services";
 import { PARIS_ARRONDISSEMENTS, ordinalFr } from "@/lib/zones-paris";
 import { ZONES } from "@/lib/zones";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import ManageCookiesButton from "@/components/ManageCookiesButton";
 import { ScrollTopLogo } from "@/components/ui/ScrollTopLogo";
 
 // Composant serveur asynchrone : la note Google est lue au rendu. L'appel est
@@ -262,6 +263,19 @@ export async function Footer() {
                   className="transition-colors hover:text-[var(--color-gold)]"
                 >
                   Politique de confidentialité
+                </Link>
+              </li>
+              <li>
+                {/* Même style que les liens voisins : la CNIL demande que
+                    retirer son consentement soit aussi simple que le donner. */}
+                <ManageCookiesButton className="transition-colors hover:text-[var(--color-gold)]" />
+              </li>
+              <li>
+                <Link
+                  href="/recrutement"
+                  className="transition-colors hover:text-[var(--color-gold)]"
+                >
+                  Recrutement
                 </Link>
               </li>
             </ul>

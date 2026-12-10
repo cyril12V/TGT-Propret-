@@ -11,8 +11,8 @@ const REASONS = [
     // Années de métier, pas d'existence de la société : voir
     // `SITE.teamExperienceSince`. L'ancien libellé « 8 + années » portait en
     // plus une espace parasite et un chiffre codé en dur.
-    title: `${ANS}+ années de métier`,
-    desc: `Forts de plus de ${ANS} ans sur le terrain, nous maîtrisons chaque type d'intervention avec rigueur et méthode.`,
+    title: `Plus de ${ANS} ans de terrain`,
+    desc: `Notre co-gérante cumule plus de ${ANS} ans sur le terrain : chaque type d'intervention est maîtrisé avec rigueur et méthode.`,
   },
   {
     Icon: Users,

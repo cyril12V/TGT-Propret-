@@ -40,6 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${base}/blog`, lastModified: statiques, changeFrequency: "weekly", priority: 0.9 },
     {
+      url: `${base}/recrutement`,
+      lastModified: statiques,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    // `/merci` n'est volontairement pas listée : page de confirmation en
+    // noindex, atteinte uniquement après l'envoi du formulaire.
+    {
       url: `${base}/mentions-legales`,
       lastModified: legales,
       changeFrequency: "yearly",

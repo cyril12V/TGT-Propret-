@@ -134,10 +134,24 @@ export const CONTACT = {
   manager: "Rabah Ammouche",
   initials: "RA",
   role: "Gérant",
-  phones: [
-    { label: "+33 7 52 08 11 44", tel: "+33752081144" },
-    { label: "+33 7 69 91 57 34", tel: "+33769915734" },
-  ],
+  /**
+   * Numéro affiché partout sur le site. UN SEUL, volontairement.
+   *
+   * C'est celui de l'annonce Google : un visiteur qui voit un numéro dans
+   * l'annonce puis deux sur le site ne sait plus lequel appeler, et le suivi
+   * des appels se répartit entre deux lignes.
+   *
+   * Format français à l'affichage, E.164 pour le lien `tel:` et le JSON-LD.
+   */
+  phones: [{ label: "07 52 08 11 44", tel: "+33752081144" }],
+
+  /**
+   * Seconde ligne, conservée ici mais PAS affichée. Pour la remettre, il
+   * suffit de la déplacer dans `phones` ci-dessus — elle apparaîtra alors
+   * dans le pied de page, le bloc contact et la page devis, qui parcourent
+   * tous ce tableau.
+   */
+  phoneSecondaire: { label: "07 69 91 57 34", tel: "+33769915734" },
   email: "Contact@tgtproprete.fr",
   address: {
     street: "57 Av. Carnot",
@@ -221,14 +235,52 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/devis" },
 ] as const;
 
-export const STATS: readonly { num: string; label: string }[] = [
-  // « d'expérience terrain » et non « d'existence » : la société a été
-  // immatriculée en 2026, l'ancienneté est celle du métier des fondateurs.
-  { num: `${getYearsOfExperience()}+`, label: "Ans d'expérience terrain" },
-  { num: "750+", label: "Clients satisfaits" },
-  { num: "800+", label: "Interventions réalisées" },
-  { num: "100%", label: "Satisfaction garantie" },
-];
+export type Stat = {
+  num: string;
+  label: string;
+  /** Chiffre entier simple : seul cas où l'animation de comptage a un sens. */
+  animate?: boolean;
+};
+
+/**
+ * Chiffres clés de l'accueil — tous vérifiables.
+ *
+ * Les anciens ne l'étaient pas : « 750+ clients satisfaits », « 800+
+ * interventions réalisées » et « 100 % satisfaction garantie » pour une
+ * société immatriculée en janvier 2026. Google peut refuser des annonces qui
+ * mènent vers des affirmations invérifiables, et un acheteur B2B qui vérifie
+ * y perd confiance.
+ *
+ * La note Google est lue sur la fiche au rendu, pas recopiée : la figer
+ * (« 22 avis ») garantirait qu'elle redevienne fausse au prochain avis.
+ */
+export function buildStats(google: {
+  rating: number | null;
+  reviewCount: number | null;
+}): Stat[] {
+  const note =
+    google.rating !== null && google.reviewCount !== null
+      ? {
+          num: `${formatRating(google.rating)}/5`,
+          label: `Note Google (${google.reviewCount} avis)`,
+        }
+      : // Repli si l'API Places ne répond pas : un délai que nous tenons,
+        // plutôt qu'un chiffre inventé.
+        { num: "24-48h", label: "Délai d'intervention" };
+
+  return [
+    // « de notre co-gérante » : l'ancienneté est la sienne, pas celle de la
+    // société. C'est déjà ce que dit sa biographie sur la page équipe.
+    {
+      num: `${getYearsOfExperience()}+`,
+      label: "Ans d'expérience de notre co-gérante",
+    },
+    note,
+    { num: "24h", label: "Devis gratuit" },
+    // Paris compte 20 arrondissements, et les 20 ont leur page sur le site.
+    { num: "20", label: "Arrondissements de Paris couverts", animate: true },
+  ];
+}
 
 export type Engagement = {
   Icon: LucideIcon;
@@ -259,7 +311,9 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     Icon: Award,
-    title: "Satisfaction garantie",
-    desc: `${getYearsOfExperience()}+ années de métier, des clients fidèles, une exigence constante sur chaque intervention.`,
+    // « Satisfaction garantie » est une promesse qu'on ne peut pas tenir au
+    // sens littéral, et que Google lit comme une affirmation invérifiable.
+    title: "Exigence constante",
+    desc: `${getYearsOfExperience()}+ années de métier derrière chaque intervention, et un contrôle du résultat avant de quitter les lieux.`,
   },
 ];
